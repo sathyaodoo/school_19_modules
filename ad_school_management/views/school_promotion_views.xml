@@ -10,6 +10,7 @@
                 <field name="academic_year_to_id"/>
                 <field name="class_from_id"/>
                 <field name="class_to_id"/>
+                <field name="student_count"/>
                 <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
             </list>
         </field>
@@ -21,7 +22,9 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_promote" type="object" string="Execute Promotion" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_promote" type="object" string="Execute Promotion" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            confirm="Promote all listed students to the new class and academic year?"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
                 </header>
                 <sheet>
@@ -33,21 +36,24 @@
                     </div>
                     <group>
                         <group string="Academic Years">
-                            <field name="academic_year_from_id"/>
-                            <field name="academic_year_to_id"/>
+                            <field name="academic_year_from_id" readonly="state == 'done'"/>
+                            <field name="academic_year_to_id" readonly="state == 'done'"/>
                         </group>
                         <group string="Classes">
-                            <field name="class_from_id"/>
-                            <field name="class_to_id"/>
-                            <field name="ignore_unpaid_fees"/>
+                            <field name="class_from_id" readonly="state == 'done'"/>
+                            <field name="class_to_id" readonly="state == 'done'"/>
+                            <field name="ignore_unpaid_fees" readonly="state == 'done'"/>
+                            <field name="student_count"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Students to Promote" name="students">
-                            <field name="student_ids" domain="[('class_id', '=', class_from_id), ('academic_year_id', '=', academic_year_from_id)]">
+                            <field name="student_ids" readonly="state == 'done'"
+                                   domain="[('class_id', '=', class_from_id), ('academic_year_id', '=', academic_year_from_id), ('student_status', 'not in', ('alumni', 'inactive'))]">
                                 <list>
                                     <field name="admission_no"/>
                                     <field name="name"/>
+                                    <field name="section_id"/>
                                     <field name="roll_number"/>
                                 </list>
                             </field>
@@ -67,6 +73,12 @@
             <p class="o_view_nocontent_smiling_face">
                 Setup a Promotion Run!
             </p>
+            <p>Choose the From / To Academic Year and Class: the students of the From Class are loaded
+               automatically. Remove anyone who is not moving up, then click Execute Promotion.</p>
         </field>
     </record>
+
+    <!-- Runs on every module upgrade: draft promotions saved without
+         students get the students of their From Class / Year. -->
+    <function model="school.promotion" name="_fill_empty_draft_promotions"/>
 </odoo>
