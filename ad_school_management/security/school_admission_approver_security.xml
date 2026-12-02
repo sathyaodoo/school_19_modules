@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Stage approvers see only the applications in their own stage -->
+        <record id="rule_admission_approver_1_documents" model="ir.rule">
+            <field name="name">Admission Approver 1: Documents Under Review only</field>
+            <field name="model_id" ref="model_school_admission"/>
+            <field name="domain_force">[('state', '=', 'documents')]</field>
+            <field name="groups" eval="[(4, ref('group_school_admission_approver_1'))]"/>
+        </record>
+        <record id="rule_admission_approver_2_verification" model="ir.rule">
+            <field name="name">Admission Approver 2: Background Verification only</field>
+            <field name="model_id" ref="model_school_admission"/>
+            <field name="domain_force">[('state', '=', 'verification')]</field>
+            <field name="groups" eval="[(4, ref('group_school_admission_approver_2'))]"/>
+        </record>
+        <record id="rule_admission_approver_3_approval" model="ir.rule">
+            <field name="name">Admission Approver 3: Approval Pending only</field>
+            <field name="model_id" ref="model_school_admission"/>
+            <field name="domain_force">[('state', '=', 'approval')]</field>
+            <field name="groups" eval="[(4, ref('group_school_admission_approver_3'))]"/>
+        </record>
+
+        <!-- Roles that already see every application keep seeing all of them,
+             even if the same user is also given a stage approver role. -->
+        <record id="rule_admission_all_staff" model="ir.rule">
+            <field name="name">Admission: all applications (officer, principal, admin, teacher, accountant)</field>
+            <field name="model_id" ref="model_school_admission"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_school_admission_officer')), (4, ref('group_school_principal')),
+                                        (4, ref('group_school_admin')), (4, ref('group_school_teacher')),
+                                        (4, ref('group_school_accountant'))]"/>
+        </record>
+    </data>
+</odoo>

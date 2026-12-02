@@ -1,7 +1,7 @@
 from markupsafe import Markup
 
 from odoo import models, fields, api, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 ADMISSION_STATES = [
     ('enquiry', 'New Enquiry'),
@@ -399,6 +399,7 @@ class SchoolAdmission(models.Model):
         if 'state' not in vals or self.env.context.get('admission_admitting'):
             return super().write(vals)
         new_state = vals['state']
+        self._check_stage_rights(new_state)
         if new_state != 'admitted' and self.filtered(lambda r: r.state == 'admitted'):
             raise ValidationError(_(
                 "An admitted application cannot be moved back: the student record is already created."))
@@ -422,6 +423,40 @@ class SchoolAdmission(models.Model):
             to_admit._admit()
             return res
         return super().write(vals)
+
+    # --- stage approvers ------------------------------------------------
+    # Admission Officer, Principal and School Administrator can do every step.
+    # Each stage approver can only move applications out of their own stage:
+    # forward to the next stage or to Rejected.
+    FULL_ADMISSION_GROUPS = (
+        'ad_school_management.group_school_admission_officer',
+        'ad_school_management.group_school_principal',
+        'ad_school_management.group_school_admin',
+    )
+    STAGE_APPROVERS = {
+        'documents': ('ad_school_management.group_school_admission_approver_1', 'verification'),
+        'verification': ('ad_school_management.group_school_admission_approver_2', 'approval'),
+        'approval': ('ad_school_management.group_school_admission_approver_3', 'admitted'),
+    }
+
+    def _check_stage_rights(self, new_state):
+        user = self.env.user
+        if self.env.su or any(user.has_group(g) for g in self.FULL_ADMISSION_GROUPS):
+            return
+        labels = dict(ADMISSION_STATES)
+        for rec in self:
+            if rec.state == new_state:
+                continue
+            approver = self.STAGE_APPROVERS.get(rec.state)
+            if approver:
+                group, next_state = approver
+                if user.has_group(group) and new_state in (next_state, 'rejected'):
+                    continue
+            elif rec.state in ('enquiry', 'submitted') and new_state in ('submitted', 'documents', 'rejected'):
+                continue  # early steps, e.g. an application submitted from the parent portal
+            raise UserError(_(
+                "You are not allowed to move application %s from \"%s\" to \"%s\".",
+                rec.name, labels.get(rec.state), labels.get(new_state)))
 
     # --- remarks helpers -----------------------------------------------
     def _open_remark_wizard(self, target_state):
@@ -576,5 +611,10 @@ class SchoolAdmissionStageRemark(models.TransientModel):
         remarks = (self.remarks or '').strip()
         if not remarks:
             raise ValidationError(_("Please enter remarks before changing the stage."))
-        self.admission_id.with_context(stage_remarks=remarks).write({'state': self.target_state})
+        admission = self.admission_id
+        admission.with_context(stage_remarks=remarks).write({'state': self.target_state})
+        # A stage approver no longer sees the application once it leaves their
+        # stage: go back to the Admissions list instead of reopening it.
+        if not admission.has_access('read'):
+            return self.env['ir.actions.act_window']._for_xml_id('ad_school_management.action_school_admission')
         return {'type': 'ir.actions.client', 'tag': 'soft_reload'}
