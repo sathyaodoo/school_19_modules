@@ -3,7 +3,8 @@
     
     <menuitem id="menu_school_root" name="School Management" web_icon="ad_school_management,static/description/icon.png" sequence="10"/>
 
-    <menuitem id="menu_school_dashboard" name="Dashboard" parent="menu_school_root" action="action_school_dashboard_client" sequence="1"/>
+    <menuitem id="menu_school_dashboard" name="Dashboard" parent="menu_school_root" action="action_school_dashboard_client" sequence="1"
+              groups="group_school_admin,group_school_principal,group_school_teacher,group_school_accountant,group_school_hr_manager,group_school_canteen_staff,group_school_mmd,group_school_counsellor,group_library_user,group_hostel_user,group_transport_user"/>
 
     <menuitem id="menu_school_personnel" name="Students &amp; Faculty" parent="menu_school_root" sequence="10"/>
     <menuitem id="menu_school_operations" name="Operations &amp; Exams" parent="menu_school_root" sequence="20"/>
@@ -12,7 +13,8 @@
 
     <menuitem id="menu_school_admission" name="Admissions" parent="menu_school_personnel" action="action_school_admission" sequence="10"/>
     <menuitem id="menu_school_student" name="Students" parent="menu_school_personnel" action="action_school_student" sequence="20"/>
-    <menuitem id="menu_school_parent" name="Parents" parent="menu_school_personnel" action="action_school_parent" sequence="30"/>
+    <menuitem id="menu_school_parent" name="Parents" parent="menu_school_personnel" action="action_school_parent" sequence="30"
+              groups="group_school_admin,group_school_principal,group_school_teacher,group_school_accountant"/>
     <menuitem id="menu_school_teacher" name="Teachers" parent="menu_school_personnel" action="action_school_teacher" sequence="40"/>
     <menuitem id="menu_school_promotion" name="Bulk Student Promotion" parent="menu_school_wizards" action="action_school_promotion" sequence="50"/>
 
