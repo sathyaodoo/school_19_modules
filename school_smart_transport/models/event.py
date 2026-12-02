@@ -28,7 +28,9 @@ SEVERITY = {
 
 def staff_users(env, cfg):
     """School admin and principal, plus the users chosen in the transport settings."""
-    groups = env.ref('ad_school_management.group_school_admin') | env.ref('ad_school_management.group_school_principal')
+    groups = (env.ref('ad_school_management.group_school_admin')
+              | env.ref('ad_school_management.group_school_principal')
+              | env.ref('ad_school_management.group_transport_manager'))
     users = env['res.users'].sudo().search([('all_group_ids', 'in', groups.ids), ('share', '=', False)])
     return users | cfg.alert_user_ids
 
