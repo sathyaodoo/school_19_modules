@@ -14,7 +14,7 @@
     <menuitem id="menu_school_student" name="Students" parent="menu_school_personnel" action="action_school_student" sequence="20"/>
     <menuitem id="menu_school_parent" name="Parents" parent="menu_school_personnel" action="action_school_parent" sequence="30"/>
     <menuitem id="menu_school_teacher" name="Teachers" parent="menu_school_personnel" action="action_school_teacher" sequence="40"/>
-    <menuitem id="menu_school_promotion" name="Student Promotions" parent="menu_school_personnel" action="action_school_promotion" sequence="50"/>
+    <menuitem id="menu_school_promotion" name="Bulk Student Promotion" parent="menu_school_wizards" action="action_school_promotion" sequence="50"/>
 
     <menuitem id="menu_school_exit_interview" name="Exit Interviews" parent="menu_school_personnel"
               action="action_school_exit_interview" sequence="56"
@@ -59,7 +59,10 @@
     <menuitem id="menu_school_bulk_student_import" name="Bulk Student Import" parent="menu_school_wizards" action="action_school_bulk_student_import" sequence="20"/>
     <menuitem id="menu_school_bulk_attendance" name="Bulk Mark Attendance" parent="menu_school_wizards" action="action_school_bulk_attendance" sequence="30"/>
     <menuitem id="menu_school_exam_result_entry" name="Bulk Exam Result Entry" parent="menu_school_wizards" action="action_school_exam_result_entry" sequence="40"/>
-    <menuitem id="menu_school_student_promotion" name="Bulk Student Promotion" parent="menu_school_wizards" action="action_school_student_promotion" sequence="50"/>
+    <!-- Old Bulk Student Promotion wizard: kept (not deleted) so existing
+         databases upgrade safely, but hidden. Promotions are done through
+         Bulk Records > Bulk Student Promotion (menu_school_promotion). -->
+    <menuitem id="menu_school_student_promotion" name="Bulk Student Promotion (old)" parent="menu_school_wizards" action="action_school_student_promotion" sequence="51" active="False"/>
 
     <menuitem id="menu_school_configuration" name="Configuration" parent="menu_school_root" sequence="100" groups="ad_school_management.group_school_admin"/>
     <!-- school_menus.xml, Academic Years-ku munnadi -->
