@@ -222,6 +222,17 @@
             <field name="groups" eval="[(4, ref('group_school_principal')), (4, ref('group_school_admin'))]"/>
         </record>
 
+        <record id="rule_all_student_transport" model="ir.rule">
+            <field name="name">Transport: All Students (read)</field>
+            <field name="model_id" ref="model_school_student"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_transport_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
         <record id="rule_teacher_attendance" model="ir.rule">
             <field name="name">Teacher: Mark Attendance for Assigned Classes</field>
             <field name="model_id" ref="model_school_attendance"/>
