@@ -73,10 +73,13 @@
                 <header>
                     <button name="action_submit" type="object" string="Submit Application" class="oe_highlight" invisible="state != 'enquiry'"/>
                     <button name="action_review_documents" type="object" string="Start Document Review" class="oe_highlight" invisible="state != 'submitted'"/>
-                    <button name="action_background_verification" type="object" string="Documents OK - Background Check" class="oe_highlight" invisible="state != 'documents'"/>
-                    <button name="action_send_for_approval" type="object" string="Send for Approval" class="oe_highlight" invisible="state != 'verification'"/>
+                    <button name="action_background_verification" type="object" string="Documents OK - Background Check" class="oe_highlight" invisible="state != 'documents'"
+                            groups="ad_school_management.group_school_admission_officer,ad_school_management.group_school_principal,ad_school_management.group_school_admin,ad_school_management.group_school_admission_approver_1"/>
+                    <button name="action_send_for_approval" type="object" string="Send for Approval" class="oe_highlight" invisible="state != 'verification'"
+                            groups="ad_school_management.group_school_admission_officer,ad_school_management.group_school_principal,ad_school_management.group_school_admin,ad_school_management.group_school_admission_approver_2"/>
                     <button name="action_admit" type="object" string="Admit Student" class="oe_highlight" invisible="state != 'approval'"
-                            confirm="This creates the student and parent records. Continue?"/>
+                            confirm="This creates the student and parent records. Continue?"
+                            groups="ad_school_management.group_school_admission_officer,ad_school_management.group_school_principal,ad_school_management.group_school_admin,ad_school_management.group_school_admission_approver_3"/>
                     <button name="action_reject" type="object" string="Reject" class="btn-secondary" invisible="state in ('admitted', 'rejected')"/>
                     <button name="action_reset_enquiry" type="object" string="Reopen as Enquiry" class="btn-secondary" invisible="state != 'rejected'"/>
                     <!-- removed 'clickable' so stage can only change via buttons (which ask for remarks) -->

@@ -6,9 +6,10 @@ class SchoolStudent(models.Model):
     _inherit = 'school.student'
 
     alumni_ids = fields.One2many('school.alumni', 'student_id', string='Alumni Profile')
-    alumni_id = fields.Many2one('school.alumni', string='Alumni', compute='_compute_alumni_id')
+    alumni_id = fields.Many2one('school.alumni', string='Alumni', compute='_compute_alumni_id',
+                                compute_sudo=True)
     mentorship_ids = fields.One2many('school.alumni.mentorship', 'student_id', string='Mentorships')
-    mentorship_count = fields.Integer(compute='_compute_alumni_id')
+    mentorship_count = fields.Integer(compute='_compute_alumni_id', compute_sudo=True)
 
     @api.depends('alumni_ids', 'mentorship_ids')
     def _compute_alumni_id(self):

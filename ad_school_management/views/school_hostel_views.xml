@@ -287,8 +287,21 @@
                     <field name="hostel_allocation_count" widget="statinfo" string="Hostel"/>
                 </button>
             </xpath>
+            <!-- Transport and hostel exclude each other: a student with a hostel
+                 room cannot get a transport route until the room is removed. -->
+            <xpath expr="//field[@name='transport_route_id']" position="before">
+                <div class="text-muted small" colspan="2" invisible="not hostel_room_id">
+                    This student has a hostel room. Remove the hostel room to give school transport.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='transport_route_id']" position="attributes">
+                <attribute name="readonly">hostel_room_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='van_boarding_point_id']" position="attributes">
+                <attribute name="readonly">hostel_room_id</attribute>
+            </xpath>
             <xpath expr="//page[@name='facilities']/group" position="inside">
-                <group string="Hostel" groups="ad_school_management.group_hostel_user">
+                <group string="Hostel" groups="ad_school_management.group_hostel_user,ad_school_management.group_school_admission_officer">
                     <field name="student_gender" invisible="1"/>
                     <div class="text-muted small" colspan="2" invisible="not transport_route_id">
                         This student uses school transport. Remove the transport route to give a hostel room.

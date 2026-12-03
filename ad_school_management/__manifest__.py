@@ -27,6 +27,7 @@
         'security/school_event_security.xml',
         'security/school_canteen_security.xml',
         'security/ir.model.access.csv',
+        'security/school_admission_approver_security.xml',
         'data/ir_sequence_data.xml',
         'data/library_data.xml',
         'data/early_warning_data.xml',
