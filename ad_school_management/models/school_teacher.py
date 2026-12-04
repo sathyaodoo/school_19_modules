@@ -16,6 +16,16 @@ class SchoolTeacher(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _inherits = {'hr.employee': 'employee_id'}
 
+    # 'active' is read whenever a list of teachers is shown (archived ones are filtered out)
+    active = fields.Boolean(related='employee_id.active', readonly=False, compute_sudo=True)
+
+    @api.depends('employee_id')
+    def _compute_display_name(self):
+        # Users without HR rights only see public employee profiles; read the name as
+        # superuser so a list of teachers on a class or subject does not fail for them.
+        for teacher in self:
+            teacher.display_name = teacher.sudo().employee_id.name or ''
+
     employee_id = fields.Many2one('hr.employee', string='Employee Profile', required=True, ondelete='cascade')
     
     class_ids = fields.Many2many('school.class', 'school_class_teacher_rel', 'teacher_id', 'class_id', string='Assigned Classes')

@@ -486,3 +486,4 @@ access_school_parent_transport_user,school.parent.transport_user,model_school_pa
 access_school_class_transport_user,school.class.transport_user,model_school_class,group_transport_user,1,0,0,0
 access_school_section_transport_user,school.section.transport_user,model_school_section,group_transport_user,1,0,0,0
 access_school_academic_year_transport_user,school.academic.year.transport_user,model_school_academic_year,group_transport_user,1,0,0,0
+access_school_competition_teacher,school.competition.teacher,model_school_competition,group_school_teacher,1,0,0,0

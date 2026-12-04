@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Teacher login: the school Configuration menu stays for School Administrators;
+         Teachers get their own, read-only, with only these lists. -->
+    <menuitem id="menu_school_teacher_configuration" name="Configuration" parent="menu_school_root"
+              sequence="100" groups="group_school_teacher"/>
+    <menuitem id="menu_school_teacher_grade" name="Grading Rules" parent="menu_school_teacher_configuration"
+              action="action_school_grade" sequence="10"/>
+    <menuitem id="menu_school_teacher_competition" name="Competitions" parent="menu_school_teacher_configuration"
+              action="action_school_competition" sequence="20"/>
+    <menuitem id="menu_school_teacher_subject_group" name="Subject Groups" parent="menu_school_teacher_configuration"
+              action="action_school_subject_group" sequence="30"/>
+    <menuitem id="menu_school_teacher_house" name="Student Groups (Houses)" parent="menu_school_teacher_configuration"
+              action="action_school_house" sequence="40"/>
+    <menuitem id="menu_school_teacher_ews_intervention" name="Early Warning Interventions"
+              parent="menu_school_teacher_configuration" action="action_school_ews_intervention" sequence="50"/>
+    <menuitem id="menu_school_teacher_pd_activity_type" name="PD Activity Types"
+              parent="menu_school_teacher_configuration" action="action_school_pd_activity_type" sequence="60"/>
+    <menuitem id="menu_school_teacher_competency" name="Learning Outcomes &amp; Competencies"
+              parent="menu_school_teacher_configuration" action="action_school_competency" sequence="70"/>
+</odoo>
