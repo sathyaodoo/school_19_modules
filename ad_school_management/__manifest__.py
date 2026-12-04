@@ -108,6 +108,7 @@
         'views/school_house_point_views.xml',
         'report/school_activity_reports.xml',
         'views/school_substitution_views.xml',
+        'views/school_teacher_menus.xml',
         'views/res_config_settings_views.xml',
         'data/mail_template_substitution.xml',
         'data/school_student_behaviour_fix.xml',

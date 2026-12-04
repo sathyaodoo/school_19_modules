@@ -357,7 +357,7 @@
          =================================================================== -->
     <menuitem id="menu_school_teacher_development" name="Teacher Development" parent="ad_school_management.menu_school_root"
               sequence="5"
-              groups="ad_school_management.group_school_teacher,ad_school_management.group_school_principal,ad_school_management.group_school_hr_manager,ad_school_management.group_school_admin"/>
+             groups="ad_school_management.group_school_principal,ad_school_management.group_school_hr_manager,ad_school_management.group_school_admin,ad_school_management.group_school_teacher"/>
     <menuitem id="menu_school_teacher_growth_dashboard" name="Growth Dashboard" parent="menu_school_teacher_development"
               action="action_school_teacher_growth_dashboard" sequence="10"/>
     <menuitem id="menu_school_pd_activity" name="PD Activities" parent="menu_school_teacher_development"
