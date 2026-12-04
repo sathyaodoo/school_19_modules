@@ -283,10 +283,10 @@
          =================================================================== -->
     <menuitem id="menu_school_early_warning" name="Early Warnings" parent="ad_school_management.menu_school_personnel"
               action="action_school_early_warning" sequence="70"
-              groups="ad_school_management.group_school_teacher,ad_school_management.group_school_counsellor,ad_school_management.group_school_principal,ad_school_management.group_school_admin"/>
+              groups="ad_school_management.group_school_counsellor,ad_school_management.group_school_principal,ad_school_management.group_school_admin,-ad_school_management.group_school_teacher"/>
     <menuitem id="menu_school_student_incident" name="Behaviour Incidents" parent="ad_school_management.menu_school_personnel"
               action="action_school_student_incident" sequence="72"
-              groups="ad_school_management.group_school_teacher,ad_school_management.group_school_counsellor,ad_school_management.group_school_principal,ad_school_management.group_school_admin"/>
+              groups="ad_school_management.group_school_counsellor,ad_school_management.group_school_principal,ad_school_management.group_school_admin,-ad_school_management.group_school_teacher"/>
     <menuitem id="menu_school_ews_intervention" name="Early Warning Interventions" parent="ad_school_management.menu_school_configuration"
               action="action_school_ews_intervention" sequence="85"/>
 </odoo>

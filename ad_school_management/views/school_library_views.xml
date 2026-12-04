@@ -954,7 +954,8 @@
          MENUS: Library app (own entry in the main app switcher)
          =================================================================== -->
     <menuitem id="menu_school_library_sub" name="Library" sequence="11"
-              action="action_school_book"/>
+              action="action_school_book"
+              groups="ad_school_management.group_library_manager,ad_school_management.group_library_user,ad_school_management.group_school_admin"/>
 
     <menuitem id="menu_school_library_catalog" name="Catalog" parent="menu_school_library_sub" sequence="10"/>
     <menuitem id="menu_school_book" name="Books Catalog" parent="menu_school_library_catalog" action="action_school_book" sequence="10"/>

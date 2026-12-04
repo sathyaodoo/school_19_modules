@@ -31,7 +31,7 @@ access_school_subject_parent,school.subject.parent,model_school_subject,group_sc
 access_school_subject_student,school.subject.student,model_school_subject,group_school_student,1,0,0,0
 access_school_student_admin,school.student.admin,model_school_student,group_school_admin,1,1,1,1
 access_school_student_principal,school.student.principal,model_school_student,group_school_principal,1,1,1,1
-access_school_student_teacher,school.student.teacher,model_school_student,group_school_teacher,1,1,0,0
+access_school_student_teacher,school.student.teacher,model_school_student,group_school_teacher,1,0,0,0
 access_school_student_accountant,school.student.accountant,model_school_student,group_school_accountant,1,1,0,0
 access_school_student_parent,school.student.parent,model_school_student,group_school_parent,1,0,0,0
 access_school_student_student,school.student.student,model_school_student,group_school_student,1,0,0,0
@@ -208,7 +208,7 @@ access_school_student_fee_installment_parent,school.student.fee.installment.pare
 access_school_student_fee_installment_student,school.student.fee.installment.student,model_school_student_fee_installment,group_school_student,1,0,0,0
 access_school_student_sibling_admin,school.student.sibling.admin,model_school_student_sibling,group_school_admin,1,1,1,1
 access_school_student_sibling_principal,school.student.sibling.principal,model_school_student_sibling,group_school_principal,1,1,1,1
-access_school_student_sibling_teacher,school.student.sibling.teacher,model_school_student_sibling,group_school_teacher,1,1,0,0
+access_school_student_sibling_teacher,school.student.sibling.teacher,model_school_student_sibling,group_school_teacher,1,0,0,0
 access_school_student_sibling_student,school.student.sibling.student,model_school_student_sibling,group_school_student,1,0,0,0
 access_school_student_sibling_parent,school.student.sibling.parent,model_school_student_sibling,group_school_parent,1,0,0,0
 access_hr_applicant_interview_admin,hr.applicant.interview.admin,model_hr_applicant_interview,base.group_user,1,1,1,1

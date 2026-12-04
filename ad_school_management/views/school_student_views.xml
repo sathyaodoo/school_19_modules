@@ -76,16 +76,16 @@
                         </button>
                         <!-- Activities taken part in / prizes won -->
                         <button name="action_view_student_activities" type="object" class="oe_stat_button"
-                                icon="fa-flag" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_teacher">
+                                icon="fa-flag" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal">
                             <field name="activity_count" widget="statinfo" string="Activities"/>
                         </button>
                         <button name="action_view_student_prizes" type="object" class="oe_stat_button"
-                                icon="fa-trophy" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_teacher">
+                                icon="fa-trophy" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal">
                             <field name="prize_count" widget="statinfo" string="Prizes"/>
                         </button>
                         <!-- Total activity score (monthly breakdown opens on click) -->
                         <button name="action_view_student_scores" type="object" class="oe_stat_button"
-                                icon="fa-star" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_teacher">
+                                icon="fa-star" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal">
                             <field name="activity_total_score" widget="statinfo" string="Activity Score"/>
                         </button>
                     </div>
@@ -173,7 +173,7 @@
                                 </field>
                             </group>
                         </page>
-<page string="Activities &amp; Prizes" name="activities" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_teacher">
+<page string="Activities &amp; Prizes" name="activities" groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal">
                             <group>
                                 <group>
                                     <field name="activity_count" string="Activities Taken Part In"/>
