@@ -64,8 +64,7 @@ class SchoolStudentScore(models.Model):
     _inherit = 'school.student'
 
     _SCORE_GROUPS = ('ad_school_management.group_school_admin,'
-                     'ad_school_management.group_school_principal,'
-                     'ad_school_management.group_school_teacher')
+                     'ad_school_management.group_school_principal')
 
     activity_score_ids = fields.One2many(
         'school.student.activity.score', 'student_id', string='Monthly Activity Score',

@@ -3,18 +3,30 @@
     
     <menuitem id="menu_school_root" name="School Management" web_icon="ad_school_management,static/description/icon.png" sequence="10"/>
 
-    <menuitem id="menu_school_dashboard" name="Dashboard" parent="menu_school_root" action="action_school_dashboard_client" sequence="1"/>
+    <menuitem id="menu_school_dashboard" name="Dashboard" parent="menu_school_root" action="action_school_dashboard_client" sequence="1"
+              groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_accountant,ad_school_management.group_school_hr_manager,ad_school_management.group_school_canteen_staff,ad_school_management.group_school_mmd,ad_school_management.group_school_counsellor,ad_school_management.group_library_user,ad_school_management.group_hostel_user,ad_school_management.group_transport_user"/>
 
     <menuitem id="menu_school_personnel" name="Students &amp; Faculty" parent="menu_school_root" sequence="10"/>
     <menuitem id="menu_school_operations" name="Operations &amp; Exams" parent="menu_school_root" sequence="20"/>
     <menuitem id="menu_school_financials" name="Fees" parent="menu_school_root" sequence="30"/>
     <menuitem id="menu_school_wizards" name="Bulk Records" parent="menu_school_root" sequence="50"/>
 
-    <menuitem id="menu_school_admission" name="Admissions" parent="menu_school_personnel" action="action_school_admission" sequence="10"/>
+    <menuitem id="menu_school_admission" name="Admissions" parent="menu_school_personnel" action="action_school_admission" sequence="10"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
     <menuitem id="menu_school_student" name="Students" parent="menu_school_personnel" action="action_school_student" sequence="20"/>
-    <menuitem id="menu_school_parent" name="Parents" parent="menu_school_personnel" action="action_school_parent" sequence="30"/>
-    <menuitem id="menu_school_teacher" name="Teachers" parent="menu_school_personnel" action="action_school_teacher" sequence="40"/>
+    <menuitem id="menu_school_parent" name="Parents" parent="menu_school_personnel" action="action_school_parent" sequence="30"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_transport_user"/>
+    <menuitem id="menu_school_teacher" name="Teachers" parent="menu_school_personnel" action="action_school_teacher" sequence="40"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal,hr.group_hr_user"/>
     <menuitem id="menu_school_promotion" name="Student Promotions" parent="menu_school_personnel" action="action_school_promotion" sequence="50"/>
+    <!-- Teacher login: read-only lists of classes, sections and subjects
+         (the Configuration menu stays for School Administrators) -->
+    <menuitem id="menu_school_teacher_class_list" name="Classes" parent="menu_school_personnel"
+              action="action_school_class" sequence="51" groups="group_school_teacher"/>
+    <menuitem id="menu_school_teacher_section_list" name="Sections" parent="menu_school_personnel"
+              action="action_school_section" sequence="52" groups="group_school_teacher"/>
+    <menuitem id="menu_school_teacher_subject_list" name="Subjects" parent="menu_school_personnel"
+              action="action_school_subject" sequence="53" groups="group_school_teacher"/>
 
     <menuitem id="menu_school_exit_interview" name="Exit Interviews" parent="menu_school_personnel"
               action="action_school_exit_interview" sequence="56"
@@ -34,21 +46,24 @@
     <menuitem id="menu_school_my_timetable" name="My Timetable" parent="menu_school_operations"
               action="action_school_my_timetable" sequence="4" groups="group_school_teacher"/>
     <menuitem id="menu_school_attendance" name="Student Attendance" parent="menu_school_operations" action="action_school_attendance" sequence="10"/>
-    <menuitem id="menu_school_exam" name="Exams Schedule" parent="menu_school_operations" action="action_school_exam" sequence="20"/>
+    <menuitem id="menu_school_exam" name="Exams Schedule" parent="menu_school_operations" action="action_school_exam" sequence="20"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
     <!-- "Class Exam Schedules" menu removed: class schedules are managed from
          each exam's "Class-wise Schedule" tab (Exams Schedule menu). -->
     <!-- <menuitem id="menu_school_exam_class" name="Class Exam Schedules" parent="menu_school_operations" action="action_school_exam_class" sequence="21"/> -->
     <menuitem id="menu_school_exam_result" name="Exam Results" parent="menu_school_operations" action="action_school_exam_result" sequence="30"/>
 
-    <menuitem id="menu_school_fee_structure" name="Fee Structures" parent="menu_school_financials" action="action_school_fee_structure" sequence="10"/>
-    <menuitem id="menu_school_student_fee" name="Student Fees" parent="menu_school_financials" action="action_school_student_fee" sequence="20"/>
+    <menuitem id="menu_school_fee_structure" name="Fee Structures" parent="menu_school_financials" action="action_school_fee_structure" sequence="10"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
+    <menuitem id="menu_school_student_fee" name="Student Fees" parent="menu_school_financials" action="action_school_student_fee" sequence="20"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
     <menuitem id="menu_school_fee_generate" name="Generate Class Fees" parent="menu_school_financials" action="action_school_fee_generate" sequence="25"/>
 
     <!-- Transport app (own entry in the main app switcher). The Tracking /
          Reports / Configuration dropdowns are added by school_smart_transport. -->
     <menuitem id="menu_school_transport_sub" name="Transport" sequence="12"
               action="action_school_vehicle"
-              groups="group_transport_user,group_school_teacher"/>
+              groups="group_transport_user,-ad_school_management.group_school_teacher"/>
     <menuitem id="menu_school_vehicle" name="Vehicles" parent="menu_school_transport_sub" action="action_school_vehicle" sequence="10"/>
     <menuitem id="menu_school_transport_route" name="Routes &amp; Stops" parent="menu_school_transport_sub" action="action_school_transport_route" sequence="20"/>
     <menuitem id="menu_school_transport_attendance" name="Attendance" parent="menu_school_transport_sub" action="action_school_transport_attendance" sequence="25"/>
@@ -56,11 +71,14 @@
     <menuitem id="menu_school_transport_config" name="Configuration" parent="menu_school_transport_sub" sequence="90" groups="group_transport_manager"/>
     <menuitem id="menu_school_transport_staff" name="Drivers &amp; Caretakers" parent="menu_school_transport_config" action="action_school_transport_staff" sequence="5"/>
 
-    <menuitem id="menu_school_bulk_admission" name="Bulk Admissions" parent="menu_school_wizards" action="action_school_bulk_admission" sequence="10"/>
-    <menuitem id="menu_school_bulk_student_import" name="Bulk Student Import" parent="menu_school_wizards" action="action_school_bulk_student_import" sequence="20"/>
+    <menuitem id="menu_school_bulk_admission" name="Bulk Admissions" parent="menu_school_wizards" action="action_school_bulk_admission" sequence="10"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
+    <menuitem id="menu_school_bulk_student_import" name="Bulk Student Import" parent="menu_school_wizards" action="action_school_bulk_student_import" sequence="20"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
     <menuitem id="menu_school_bulk_attendance" name="Bulk Mark Attendance" parent="menu_school_wizards" action="action_school_bulk_attendance" sequence="30"/>
     <menuitem id="menu_school_exam_result_entry" name="Bulk Exam Result Entry" parent="menu_school_wizards" action="action_school_exam_result_entry" sequence="40"/>
-    <menuitem id="menu_school_student_promotion" name="Bulk Student Promotion" parent="menu_school_wizards" action="action_school_student_promotion" sequence="50"/>
+    <menuitem id="menu_school_student_promotion" name="Bulk Student Promotion" parent="menu_school_wizards" action="action_school_student_promotion" sequence="50"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
 
     <menuitem id="menu_school_configuration" name="Configuration" parent="menu_school_root" sequence="100" groups="ad_school_management.group_school_admin"/>
     <!-- school_menus.xml, Academic Years-ku munnadi -->
@@ -79,5 +97,6 @@
          "Employees", hr.menu_hr_employee "Directory", etc.) are the top
          navbar items. This adds "Letter" as a sibling of those. -->
     <menuitem id="menu_school_staff_resignation_hr_app" name="Resignation" parent="hr.menu_hr_root"
-              action="action_school_staff_resignation" sequence="5"/>
+              action="action_school_staff_resignation" sequence="5"
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_hr_manager,ad_school_management.group_school_principal"/>
 </odoo>

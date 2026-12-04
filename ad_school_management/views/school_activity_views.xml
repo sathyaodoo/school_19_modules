@@ -394,7 +394,8 @@
     </record>
 
     <!-- ================= Menus ================= -->
-    <menuitem id="menu_school_activities_root" name="Activities" parent="menu_school_root" sequence="45"/>
+    <menuitem id="menu_school_activities_root" name="Activities" parent="menu_school_root" sequence="45"
+              groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_accountant,ad_school_management.group_school_hr_manager,ad_school_management.group_school_canteen_staff,ad_school_management.group_school_mmd,ad_school_management.group_school_counsellor,ad_school_management.group_library_user,ad_school_management.group_hostel_user,ad_school_management.group_transport_user"/>
     <menuitem id="menu_school_activity" name="Activities" parent="menu_school_activities_root"
               action="action_school_activity" sequence="10"/>
     <!-- "Students by Activity" menu removed: participants are managed on each
