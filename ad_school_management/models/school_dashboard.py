@@ -57,37 +57,6 @@ class SchoolDashboard(models.TransientModel):
         approved_admissions = self._safe_count('school.admission', [('state', '=', 'admitted')])
         
 
-        # These are aggregate, school-wide KPI totals (headcounts, sums),
-        # not individual sensitive records, and the dashboard itself is
-        # already gated by menu/action security. So we compute the counts
-        # with sudo() rather than requiring every role (teacher, parent,
-        # accountant, ...) to also have its own explicit access row on
-        # every single model the dashboard touches (library, hostel, etc).
-        # Without this, any model missing an access row for the current
-        # user's group raises an AccessError that crashes this whole call.
-        Student = self.env['school.student'].sudo()
-        Teacher = self.env['school.teacher'].sudo()
-        Parent = self.env['school.parent'].sudo()
-        Admission = self.env['school.admission'].sudo()
-        Vehicle = self.env['school.vehicle'].sudo()
-        Route = self.env['school.transport.route'].sudo()
-        Fee = self.env['school.student.fee'].sudo()
-        Attendance = self.env['school.attendance'].sudo()
-
-        total_students = Student.search_count([])
-        enrolled_students = Student.search_count([('student_status', '=', 'enrolled')])
-        draft_students = Student.search_count([('student_status', '=', 'draft')])
-        promoted_students = Student.search_count([('student_status', '=', 'promoted')])
-
-        total_teachers = Teacher.search_count([])
-        total_parents = Parent.search_count([])
-
-        total_admissions = Admission.search_count([])
-        pending_admissions = Admission.search_count([('state', '=', 'submitted')])
-        approved_admissions = Admission.search_count([('state', '=', 'approved')])
-        pending_admissions = Admission.search_count([('state', 'in', ('submitted', 'documents', 'verification', 'approval'))])
-        approved_admissions = Admission.search_count([('state', '=', 'admitted')])
-
         has_library = 'school.book' in self.env
         total_books = self._safe_count('school.book', []) if has_library else 0
         total_borrowed = self._safe_count('school.book.issue', [('state', '=', 'issued')]) if has_library else 0
@@ -106,14 +75,23 @@ class SchoolDashboard(models.TransientModel):
             occupied_beds = 0
             available_beds = 0
 
-        fees = self._safe_search('school.student.fee', [])
+        # School-wide fee totals are for the finance / management roles only.
+        user = self.env.user
+        show_finance = self.env.is_superuser() or any(user.has_group(xmlid) for xmlid in (
+            'ad_school_management.group_school_accountant',
+            'ad_school_management.group_school_principal',
+            'ad_school_management.group_school_admin',
+        ))
+        fees = self._safe_search('school.student.fee', []) if show_finance else self.env['school.student.fee'].browse()
         invoiced_fees = sum(fees.filtered(lambda f: f.state == 'invoiced').mapped('net_amount'))
         paid_fees = sum(fees.filtered(lambda f: f.state == 'paid').mapped('net_amount'))
         total_outstanding = invoiced_fees
 
         # Attendance is taken once a day (morning): Present / Absent.
-        total_marked_today = Attendance.search_count([('date', '=', today), ('session', '=', 'morning')])
-        present_today = Attendance.search_count([
+        # Counted with the user's own record rules, so a teacher sees only
+        # the attendance of their own classes.
+        total_marked_today = self._safe_count('school.attendance', [('date', '=', today), ('session', '=', 'morning')])
+        present_today = self._safe_count('school.attendance', [
             ('date', '=', today),
             ('session', '=', 'morning'),
             ('status', '=', 'present'),
@@ -125,6 +103,7 @@ class SchoolDashboard(models.TransientModel):
             'championship': self.env['school.house.point'].get_championship(),
             'has_library': has_library,
             'has_hostel': has_hostel,
+            'show_finance': show_finance,
             'students': {
                 'total': total_students,
                 'enrolled': enrolled_students,

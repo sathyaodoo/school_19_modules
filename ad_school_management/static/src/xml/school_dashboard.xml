@@ -205,7 +205,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-6 mb-4">
+                    <div t-if="state.stats.show_finance" class="col-lg-6 mb-4">
                         <div class="card border-0 shadow-sm rounded bg-white h-100" t-on-click="() => this.openFees()">
                             <div class="card-header border-0 bg-transparent py-3">
                                 <h5 class="card-title font-weight-bold text-dark mb-0">Fee Collections &amp; Financials</h5>
