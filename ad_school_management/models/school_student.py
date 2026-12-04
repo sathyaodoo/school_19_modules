@@ -443,8 +443,7 @@ class SchoolStudentActivities(models.Model):
     _inherit = 'school.student'
 
     _ACTIVITY_GROUPS = ('ad_school_management.group_school_admin,'
-                        'ad_school_management.group_school_principal,'
-                        'ad_school_management.group_school_teacher')
+                        'ad_school_management.group_school_principal')
 
     activity_registration_ids = fields.One2many(
         'event.registration', 'student_id', string='School Activities',

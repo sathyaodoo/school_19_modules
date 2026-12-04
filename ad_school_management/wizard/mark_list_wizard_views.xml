@@ -59,6 +59,6 @@
 
     <menuitem id="menu_school_mark_list_report" name="Mark List Report"
               parent="menu_school_operations" action="action_school_mark_list_wizard" sequence="35"
-                groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_teacher"/>
+              groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_teacher"/>
 
 </odoo>

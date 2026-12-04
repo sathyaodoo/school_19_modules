@@ -33,7 +33,7 @@
 
         <!-- School roles get alumni access automatically -->
         <record id="ad_school_management.group_school_teacher" model="res.groups">
-            <field name="implied_ids" eval="[(4, ref('group_alumni_user'))]"/>
+            <field name="implied_ids" eval="[(3, ref('group_alumni_user'))]"/>
         </record>
         <record id="ad_school_management.group_school_principal" model="res.groups">
             <field name="implied_ids" eval="[(4, ref('group_alumni_manager'))]"/>

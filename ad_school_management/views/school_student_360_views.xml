@@ -586,21 +586,21 @@
               parent="ad_school_management.menu_school_personnel"
               action="action_school_student_behaviour"
               sequence="78"
-              groups="ad_school_management.group_school_teacher,ad_school_management.group_school_counsellor,ad_school_management.group_school_principal,ad_school_management.group_school_admin"/>
+              groups="ad_school_management.group_school_counsellor,ad_school_management.group_school_principal,ad_school_management.group_school_admin,-ad_school_management.group_school_teacher"/>
 
     <menuitem id="menu_school_student_record"
               name="Development Records"
               parent="ad_school_management.menu_school_personnel"
               action="action_school_student_record"
               sequence="74"
-              groups="ad_school_management.group_school_teacher,ad_school_management.group_school_principal,ad_school_management.group_school_admin"/>
+              groups="ad_school_management.group_school_principal,ad_school_management.group_school_admin,-ad_school_management.group_school_teacher"/>
 
     <menuitem id="menu_school_student_competency"
               name="Competency Assessments"
               parent="ad_school_management.menu_school_personnel"
               action="action_school_student_competency"
               sequence="76"
-              groups="ad_school_management.group_school_teacher,ad_school_management.group_school_principal,ad_school_management.group_school_admin"/>
+              groups="ad_school_management.group_school_principal,ad_school_management.group_school_admin,-ad_school_management.group_school_teacher"/>
 
     <menuitem id="menu_school_club"
               name="Clubs"
