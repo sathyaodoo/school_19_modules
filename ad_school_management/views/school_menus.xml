@@ -4,7 +4,7 @@
     <menuitem id="menu_school_root" name="School Management" web_icon="ad_school_management,static/description/icon.png" sequence="10"/>
 
     <menuitem id="menu_school_dashboard" name="Dashboard" parent="menu_school_root" action="action_school_dashboard_client" sequence="1"
-              groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_accountant,ad_school_management.group_school_hr_manager,ad_school_management.group_school_canteen_staff,ad_school_management.group_school_mmd,ad_school_management.group_school_counsellor,ad_school_management.group_library_user,ad_school_management.group_hostel_user,ad_school_management.group_transport_user"/>
+              groups="ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_accountant,ad_school_management.group_school_hr_manager,ad_school_management.group_school_canteen_staff,ad_school_management.group_school_mmd,ad_school_management.group_school_counsellor,ad_school_management.group_library_user,ad_school_management.group_hostel_user,ad_school_management.group_transport_user,-ad_school_management.group_school_teacher"/>
 
     <menuitem id="menu_school_personnel" name="Students &amp; Faculty" parent="menu_school_root" sequence="10"/>
     <menuitem id="menu_school_operations" name="Operations &amp; Exams" parent="menu_school_root" sequence="20"/>
@@ -15,7 +15,7 @@
               groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
     <menuitem id="menu_school_student" name="Students" parent="menu_school_personnel" action="action_school_student" sequence="20"/>
     <menuitem id="menu_school_parent" name="Parents" parent="menu_school_personnel" action="action_school_parent" sequence="30"
-              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_transport_user"/>
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_transport_user,-ad_school_management.group_school_teacher"/>
     <menuitem id="menu_school_teacher" name="Teachers" parent="menu_school_personnel" action="action_school_teacher" sequence="40"
               groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal,hr.group_hr_user"/>
     <menuitem id="menu_school_promotion" name="Bulk Student Promotion" parent="menu_school_wizards" action="action_school_promotion" sequence="50"/>
