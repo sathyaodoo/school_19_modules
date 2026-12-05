@@ -12,7 +12,7 @@
     <menuitem id="menu_school_wizards" name="Bulk Records" parent="menu_school_root" sequence="50"/>
 
     <menuitem id="menu_school_admission" name="Admissions" parent="menu_school_personnel" action="action_school_admission" sequence="10"
-              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal"/>
+              groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_school_admission_officer,ad_school_management.group_school_admission_approver_1,ad_school_management.group_school_admission_approver_2,ad_school_management.group_school_admission_approver_3"/>
     <menuitem id="menu_school_student" name="Students" parent="menu_school_personnel" action="action_school_student" sequence="20"/>
     <menuitem id="menu_school_parent" name="Parents" parent="menu_school_personnel" action="action_school_parent" sequence="30"
               groups="ad_school_management.group_school_accountant,ad_school_management.group_school_admin,ad_school_management.group_school_principal,ad_school_management.group_transport_user,-ad_school_management.group_school_teacher"/>
