@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_vd_root" name="Vidyadeepam" parent="ad_school_management.menu_school_root" sequence="28"
+              groups="group_vd_user"/>
+    <menuitem id="menu_vd_applications" name="Applications" parent="menu_vd_root" action="action_vd_application" sequence="10"/>
+    <menuitem id="menu_vd_hall_tickets" name="Hall Tickets" parent="menu_vd_root" action="action_vd_hall_ticket" sequence="20"/>
+    <menuitem id="menu_vd_results" name="Results &amp; Awards" parent="menu_vd_root" action="action_vd_results" sequence="30"/>
+    <menuitem id="menu_vd_exams" name="Examinations" parent="menu_vd_root" action="action_vd_exam" sequence="40"/>
+</odoo>

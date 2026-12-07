@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vd_landing" name="Vidyadeepam">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <h1>Vidyadeepam Scholarship Examination</h1>
+                <div t-foreach="exams" t-as="exam" class="my-3">
+                    <h4 t-out="exam.name"/>
+                    <a t-attf-href="/vidyadeepam/#{exam.id}/apply" class="btn btn-primary">Apply</a>
+                </div>
+                <h4 class="mt-5">Application Status</h4>
+                <form action="/vidyadeepam/status" method="post" style="max-width: 400px;">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="text" name="application_no" class="form-control mb-2" placeholder="Application No" required="required"/>
+                    <input type="date" name="dob" class="form-control mb-2" required="required"/>
+                    <button type="submit" class="btn btn-secondary">Check Status</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="vd_apply" name="Vidyadeepam Application">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5" style="max-width: 600px;">
+                <h2>Application Form</h2>
+                <p t-out="exam.name"/>
+                <form t-attf-action="/vidyadeepam/#{exam.id}/apply" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <label class="form-label">Applicant Name</label>
+                    <input type="text" name="applicant_name" class="form-control mb-2" required="required"/>
+                    <label class="form-label">DOB</label>
+                    <input type="date" name="dob" class="form-control mb-2" required="required"/>
+                    <label class="form-label">Current School</label>
+                    <input type="text" name="current_school" class="form-control mb-2" required="required"/>
+                    <label class="form-label">Applying Class</label>
+                    <select name="applying_class_id" class="form-select mb-2" required="required">
+                        <option t-foreach="exam.class_ids" t-as="klass" t-att-value="klass.id" t-out="klass.name"/>
+                    </select>
+                    <label class="form-label">Guardian</label>
+                    <input type="text" name="guardian_name" class="form-control mb-2" required="required"/>
+                    <label class="form-label">Phone</label>
+                    <input type="tel" name="phone" class="form-control mb-3" required="required"/>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="vd_status" name="Vidyadeepam Status">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <h2 t-out="app.applicant_name"/>
+                <p>Application No: <b t-out="app.name"/></p>
+                <p>Verification Status: <b t-field="app.verification_status"/></p>
+                <form t-if="app.hall_ticket_ids" action="/vidyadeepam/hall-ticket" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="application_no" t-att-value="app.name"/>
+                    <input type="hidden" name="dob" t-att-value="app.dob"/>
+                    <button type="submit" class="btn btn-primary">Download Hall Ticket</button>
+                </form>
+                <p t-if="app.exam_id.state == 'published'" class="mt-3">
+                    Marks: <b t-out="app.marks"/> · Rank: <b t-out="app.rank"/> ·
+                    Scholarship: <b t-out="app.category_id.name if app.award_status in ('approved', 'awarded') else '-'"/>
+                </p>
+            </div>
+        </t>
+    </template>
+</odoo>
