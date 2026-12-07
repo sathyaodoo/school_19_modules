@@ -56,12 +56,6 @@
                                            t-att-checked="'checked' if today_checkin.wants_to_talk else None"/>
                                     <label class="form-check-label" for="wants_to_talk">I would like to talk to the counsellor</label>
                                 </div>
-                                <div class="form-check mb-3">
-                                    <input type="checkbox" class="form-check-input" name="wants_private" id="wants_private"
-                                           t-att-checked="'checked' if today_checkin.wants_private else None"/>
-                                    <label class="form-check-label" for="wants_private">Keep it private</label>
-                                    <div class="form-text">Only your counsellor and the Well-being Lead will be able to see it.</div>
-                                </div>
                                 <button type="submit" class="btn btn-primary">Save</button>
                             </form>
                         </div>
