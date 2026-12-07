@@ -1,0 +1,22 @@
+{
+    'name': 'Vidyadeepam Scholarship Examination',
+    'version': '19.0.1.0.0',
+    'category': 'Education',
+    'summary': 'Public registration, verification, hall ticket, attendance, result and award',
+    'author': 'Custom',
+    'license': 'LGPL-3',
+    'depends': ['ad_school_management', 'website'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'views/exam_views.xml',
+        'views/application_views.xml',
+        'views/hall_ticket_views.xml',
+        'views/menus.xml',
+        'views/website_templates.xml',
+        'report/report_actions.xml',
+        'report/report_templates.xml',
+    ],
+    'installable': True,
+}

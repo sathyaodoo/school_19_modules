@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vd_hall_ticket_list" model="ir.ui.view">
+        <field name="name">vidyadeepam.hall.ticket.list</field>
+        <field name="model">vidyadeepam.hall.ticket</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <header>
+                    <button name="action_present" type="object" string="Present"/>
+                    <button name="action_absent" type="object" string="Absent"/>
+                </header>
+                <field name="name"/>
+                <field name="application_id"/>
+                <field name="centre_id"/>
+                <field name="exam_date"/>
+                <field name="reporting_time" widget="float_time"/>
+                <field name="attendance"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_vd_hall_ticket" model="ir.actions.act_window">
+        <field name="name">Hall Tickets</field>
+        <field name="res_model">vidyadeepam.hall.ticket</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

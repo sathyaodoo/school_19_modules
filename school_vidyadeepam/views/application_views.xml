@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vd_application_list" model="ir.ui.view">
+        <field name="name">vidyadeepam.application.list</field>
+        <field name="model">vidyadeepam.application</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_verify" type="object" string="Verify"/>
+                    <button name="action_reject" type="object" string="Reject"/>
+                </header>
+                <field name="name"/>
+                <field name="applicant_name"/>
+                <field name="dob"/>
+                <field name="current_school"/>
+                <field name="applying_class_id"/>
+                <field name="guardian_name"/>
+                <field name="phone"/>
+                <field name="application_date"/>
+                <field name="eligibility"/>
+                <field name="verification_status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vd_application_result_list" model="ir.ui.view">
+        <field name="name">vidyadeepam.application.result.list</field>
+        <field name="model">vidyadeepam.application</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" default_order="rank">
+                <header>
+                    <button name="action_approve_award" type="object" string="Approve"
+                            groups="school_vidyadeepam.group_vd_manager"/>
+                    <button name="action_mark_awarded" type="object" string="Mark Awarded"
+                            groups="school_vidyadeepam.group_vd_manager"/>
+                </header>
+                <field name="name" readonly="1"/>
+                <field name="marks"/>
+                <field name="rank"/>
+                <field name="category_id"/>
+                <field name="approved_by"/>
+                <field name="award_status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vd_application_form" model="ir.ui.view">
+        <field name="name">vidyadeepam.application.form</field>
+        <field name="model">vidyadeepam.application</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_verify" string="Verify" type="object" invisible="verification_status != 'pending'"/>
+                    <button name="action_reject" string="Reject" type="object" invisible="verification_status != 'pending'"/>
+                    <field name="verification_status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="exam_id"/>
+                            <field name="applicant_name"/>
+                            <field name="dob"/>
+                            <field name="current_school"/>
+                            <field name="applying_class_id"/>
+                        </group>
+                        <group>
+                            <field name="guardian_name"/>
+                            <field name="phone"/>
+                            <field name="application_date"/>
+                            <field name="eligibility"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="marks"/>
+                            <field name="rank"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group>
+                            <field name="approved_by"/>
+                            <field name="award_status"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vd_application" model="ir.actions.act_window">
+        <field name="name">Applications</field>
+        <field name="res_model">vidyadeepam.application</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_vd_results" model="ir.actions.act_window">
+        <field name="name">Results &amp; Awards</field>
+        <field name="res_model">vidyadeepam.application</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('hall_ticket_ids.attendance', '=', 'present')]</field>
+        <field name="view_id" ref="view_vd_application_result_list"/>
+    </record>
+</odoo>

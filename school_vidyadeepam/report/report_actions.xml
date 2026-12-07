@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_vd_application" model="ir.actions.report">
+        <field name="name">Application</field>
+        <field name="model">vidyadeepam.application</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school_vidyadeepam.report_vd_application</field>
+        <field name="binding_model_id" ref="model_vidyadeepam_application"/>
+    </record>
+    <record id="action_report_vd_hall_ticket" model="ir.actions.report">
+        <field name="name">Hall Ticket</field>
+        <field name="model">vidyadeepam.hall.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school_vidyadeepam.report_vd_hall_ticket</field>
+        <field name="binding_model_id" ref="model_vidyadeepam_hall_ticket"/>
+    </record>
+    <record id="action_report_vd_attendance" model="ir.actions.report">
+        <field name="name">Attendance</field>
+        <field name="model">vidyadeepam.exam</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school_vidyadeepam.report_vd_attendance</field>
+        <field name="binding_model_id" ref="model_vidyadeepam_exam"/>
+    </record>
+    <record id="action_report_vd_result" model="ir.actions.report">
+        <field name="name">Scholarship Result</field>
+        <field name="model">vidyadeepam.exam</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school_vidyadeepam.report_vd_result</field>
+        <field name="binding_model_id" ref="model_vidyadeepam_exam"/>
+    </record>
+</odoo>

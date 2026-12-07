@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vd_exam_user,vidyadeepam.exam.user,model_vidyadeepam_exam,group_vd_user,1,0,0,0
+access_vd_exam_manager,vidyadeepam.exam.manager,model_vidyadeepam_exam,group_vd_manager,1,1,1,1
+access_vd_centre_user,vidyadeepam.centre.user,model_vidyadeepam_centre,group_vd_user,1,0,0,0
+access_vd_centre_manager,vidyadeepam.centre.manager,model_vidyadeepam_centre,group_vd_manager,1,1,1,1
+access_vd_category_user,vidyadeepam.category.user,model_vidyadeepam_category,group_vd_user,1,0,0,0
+access_vd_category_manager,vidyadeepam.category.manager,model_vidyadeepam_category,group_vd_manager,1,1,1,1
+access_vd_application_user,vidyadeepam.application.user,model_vidyadeepam_application,group_vd_user,1,1,1,0
+access_vd_hall_ticket_user,vidyadeepam.hall.ticket.user,model_vidyadeepam_hall_ticket,group_vd_user,1,1,1,0
+access_vd_school_class_user,school.class.vd.user,ad_school_management.model_school_class,group_vd_user,1,0,0,0

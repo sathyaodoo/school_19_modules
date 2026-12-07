@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_vidyadeepam_application" model="ir.sequence">
+        <field name="name">Vidyadeepam Application</field>
+        <field name="code">vidyadeepam.application</field>
+        <field name="prefix">VDA/%(year)s/</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_vidyadeepam_hall_ticket" model="ir.sequence">
+        <field name="name">Vidyadeepam Hall Ticket</field>
+        <field name="code">vidyadeepam.hall.ticket</field>
+        <field name="prefix">VDH/%(year)s/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

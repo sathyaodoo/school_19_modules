@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_vd_application">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h4 class="text-center">VIDYADEEPAM SCHOLARSHIP EXAMINATION - APPLICATION</h4>
+                        <table class="table table-sm table-bordered">
+                            <tr><th>Application No</th><td t-out="o.name"/></tr>
+                            <tr><th>Applicant Name</th><td t-out="o.applicant_name"/></tr>
+                            <tr><th>DOB</th><td t-out="o.dob" t-options="{'widget': 'date'}"/></tr>
+                            <tr><th>Current School</th><td t-out="o.current_school"/></tr>
+                            <tr><th>Applying Class</th><td t-out="o.applying_class_id.name"/></tr>
+                            <tr><th>Guardian</th><td t-out="o.guardian_name"/></tr>
+                            <tr><th>Phone</th><td t-out="o.phone"/></tr>
+                            <tr><th>Application Date</th><td t-out="o.application_date" t-options="{'widget': 'date'}"/></tr>
+                            <tr><th>Eligibility</th><td><span t-field="o.eligibility"/></td></tr>
+                            <tr><th>Verification Status</th><td><span t-field="o.verification_status"/></td></tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_vd_hall_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h4 class="text-center">VIDYADEEPAM SCHOLARSHIP EXAMINATION - HALL TICKET</h4>
+                        <table class="table table-bordered">
+                            <tr><th>Hall Ticket No</th><td t-out="o.name"/></tr>
+                            <tr><th>Application No</th><td t-out="o.application_id.name"/></tr>
+                            <tr><th>Candidate Name</th><td t-out="o.application_id.applicant_name"/></tr>
+                            <tr><th>Exam Centre</th><td t-out="o.centre_id.name"/></tr>
+                            <tr><th>Exam Date</th><td t-out="o.exam_date" t-options="{'widget': 'date'}"/></tr>
+                            <tr><th>Reporting Time</th><td t-out="o.reporting_time" t-options="{'widget': 'float_time'}"/></tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_vd_attendance">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-foreach="o.centre_ids" t-as="centre">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h4 class="text-center">VIDYADEEPAM SCHOLARSHIP EXAMINATION - ATTENDANCE</h4>
+                            <p>Exam Centre: <b t-out="centre.name"/> · Exam Date: <t t-out="o.exam_date" t-options="{'widget': 'date'}"/></p>
+                            <table class="table table-sm table-bordered">
+                                <tr><th>Hall Ticket No</th><th>Application No</th><th>Candidate Name</th><th>Attendance</th><th>Signature</th></tr>
+                                <tr t-foreach="centre.ticket_ids" t-as="t">
+                                    <td t-out="t.name"/>
+                                    <td t-out="t.application_id.name"/>
+                                    <td t-out="t.application_id.applicant_name"/>
+                                    <td><span t-field="t.attendance"/></td>
+                                    <td/>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_vd_result">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h4 class="text-center">VIDYADEEPAM SCHOLARSHIP EXAMINATION - SCHOLARSHIP RESULT</h4>
+                        <table class="table table-sm table-bordered">
+                            <tr><th>Application No</th><th>Marks</th><th>Rank</th><th>Scholarship Category</th><th>Approved By</th><th>Award Status</th></tr>
+                            <tr t-foreach="o.application_ids.filtered(lambda a: a.hall_ticket_ids.attendance == 'present').sorted('rank')" t-as="a">
+                                <td t-out="a.name"/>
+                                <td t-out="a.marks"/>
+                                <td t-out="a.rank"/>
+                                <td t-out="a.category_id.name"/>
+                                <td t-out="a.approved_by.name"/>
+                                <td><span t-field="a.award_status"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
