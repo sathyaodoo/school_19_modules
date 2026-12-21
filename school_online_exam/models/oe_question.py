@@ -9,6 +9,7 @@ class SchoolOeChapter(models.Model):
     _name = 'school.oe.chapter'
     _description = 'Online Exam Chapter'
     _order = 'class_id, subject_id, sequence, name'
+    company_id = fields.Many2one(related='class_id.company_id', store=True, index=True, string='Branch')
 
     name = fields.Char(string='Chapter', required=True)
     sequence = fields.Integer(default=10)
@@ -32,6 +33,7 @@ class SchoolOeTopic(models.Model):
     _name = 'school.oe.topic'
     _description = 'Online Exam Topic'
     _order = 'chapter_id, sequence, name'
+    company_id = fields.Many2one(related='class_id.company_id', store=True, index=True, string='Branch')
 
     name = fields.Char(string='Topic', required=True)
     sequence = fields.Integer(default=10)
@@ -55,6 +57,7 @@ class SchoolOeQuestion(models.Model):
     _description = 'Online Exam Question (Question Bank)'
     _order = 'class_id, subject_id, chapter_id, id'
     _rec_names_search = ['question_code', 'name']
+    company_id = fields.Many2one(related='class_id.company_id', store=True, index=True, string='Branch')
 
     question_code = fields.Char(
         string='Question ID', readonly=True, copy=False, index=True,

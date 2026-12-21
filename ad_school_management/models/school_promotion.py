@@ -9,6 +9,12 @@ def _section_key(name):
     return re.sub(r'[^a-z0-9]', '', (name or '').lower())
 
 
+def _class_number(cls):
+    """'Class 9' / 'class 10' -> 9 / 10 (None when the name has no number)."""
+    m = re.search(r'\d+', cls.name or '')
+    return int(m.group()) if m else None
+
+
 class SchoolPromotion(models.Model):
     _name = 'school.promotion'
     _description = 'Student Promotion'
@@ -52,8 +58,29 @@ class SchoolPromotion(models.Model):
         for rec in self:
             if rec.academic_year_from_id == rec.academic_year_to_id:
                 raise ValidationError(_("From and To Academic Years must be different!"))
+            if rec.academic_year_to_id.date_start <= rec.academic_year_from_id.date_start:
+                raise ValidationError(_(
+                    "To Academic Year (%(to)s) must come after From Academic Year (%(frm)s).",
+                    to=rec.academic_year_to_id.name, frm=rec.academic_year_from_id.name))
             if rec.class_from_id == rec.class_to_id:
                 raise ValidationError(_("From and To Classes must be different!"))
+            frm_no = _class_number(rec.class_from_id)
+            to_no = _class_number(rec.class_to_id)
+            if frm_no is not None and to_no is not None:
+                # e.g. "Class 9" -> "class 10": only the next number is allowed
+                if to_no != frm_no + 1:
+                    raise ValidationError(_(
+                        "Students of %(frm)s can only be promoted to the next class.",
+                        frm=rec.class_from_id.name))
+                continue
+            # Classes without a number in the name (LKG, UKG...): use Sequence
+            classes = self.env['school.class'].search([], order='sequence, id')
+            if rec.class_from_id in classes:
+                idx = classes.ids.index(rec.class_from_id.id)
+                if idx + 1 >= len(classes) or rec.class_to_id != classes[idx + 1]:
+                    raise ValidationError(_(
+                        "Students of %(frm)s can only be promoted to the next class.",
+                        frm=rec.class_from_id.name))
 
     # ------------------------------------------------------------------
     # Automatic student fetch (no manual step)

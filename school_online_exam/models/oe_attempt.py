@@ -21,6 +21,7 @@ class SchoolOeAttempt(models.Model):
     exam_id = fields.Many2one('school.oe.exam', string='Exam', required=True, ondelete='cascade', index=True)
     student_id = fields.Many2one('school.student', string='Student', required=True, ondelete='cascade', index=True)
     class_id = fields.Many2one(related='exam_id.class_id', store=True, string='Class')
+    company_id = fields.Many2one(related='exam_id.company_id', store=True, index=True, string='Branch')
     subject_id = fields.Many2one(related='exam_id.subject_id', store=True, string='Subject')
     exam_type = fields.Selection(related='exam_id.exam_type', store=True, string='Type')
     attempt_no = fields.Integer(string='Attempt No.', required=True)
@@ -214,6 +215,7 @@ class SchoolOeAttemptLine(models.Model):
     _order = 'attempt_id, sequence'
 
     attempt_id = fields.Many2one('school.oe.attempt', required=True, ondelete='cascade', index=True)
+    company_id = fields.Many2one(related='attempt_id.company_id', store=True, index=True, string='Branch')
     sequence = fields.Integer(string='No.')
     question_id = fields.Many2one('school.oe.question', string='Question (bank)', ondelete='restrict')
     # snapshot: history stays correct even if staff edit the bank later

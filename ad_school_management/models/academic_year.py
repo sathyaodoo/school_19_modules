@@ -32,9 +32,6 @@ class SchoolAcademicYear(models.Model):
                 raise ValidationError(_("The start date must be before the end date!"))
 
     def action_open(self):
-        open_years = self.search([('state', '=', 'open')])
-        if open_years:
-            raise ValidationError(_("There is already an open Academic Year. Please close it first."))
         self.write({'state': 'open'})
 
     def action_close(self):

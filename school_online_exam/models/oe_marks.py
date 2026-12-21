@@ -25,6 +25,7 @@ class SchoolOeMarkEntry(models.Model):
     exam_id = fields.Many2one('school.oe.exam', string='Online Exam', ondelete='cascade', index=True)
     assignment_id = fields.Many2one('school.oe.assignment', string='Assignment', ondelete='cascade', index=True)
     source_name = fields.Char(compute='_compute_source_name', store=True, string='Exam / Assignment')
+    company_id = fields.Many2one('res.company', compute='_compute_company_id', store=True, index=True, string='Branch')
     school_exam_id = fields.Many2one('school.exam', string='School Exam (marks register)',
                                      required=True, ondelete='cascade')
     subject_id = fields.Many2one('school.subject', string='Subject', required=True)
@@ -54,6 +55,11 @@ class SchoolOeMarkEntry(models.Model):
     def _compute_source_name(self):
         for rec in self:
             rec.source_name = rec.exam_id.name or rec.assignment_id.name or ''
+
+    @api.depends('exam_id.company_id', 'assignment_id.company_id')
+    def _compute_company_id(self):
+        for rec in self:
+            rec.company_id = rec.exam_id.company_id or rec.assignment_id.company_id
 
     @api.depends('source_name', 'student_id.name')
     def _compute_display_name(self):
