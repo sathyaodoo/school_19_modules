@@ -179,6 +179,14 @@ class ResConfigSettings(models.TransientModel):
                                                    readonly=False)
     library_membership_required = fields.Boolean(related='company_id.library_membership_required',
                                                  readonly=False)
+
+    def set_values(self):
+        super().set_values()
+        # One library for all branches (CBSE / State Board): same rules in every company
+        names = ['library_fine_per_day', 'library_loan_days', 'library_max_renewals', 'library_max_books',
+                 'library_reservation_hold_days', 'library_membership_required']
+        self.env['res.company'].sudo().search([('id', '!=', self.company_id.id)]).write(
+            {name: self.company_id[name] for name in names})
     ews_marks_drop = fields.Integer(related='company_id.ews_marks_drop', readonly=False)
     ews_decline_total = fields.Integer(related='company_id.ews_decline_total', readonly=False)
     ews_failures = fields.Integer(related='company_id.ews_failures', readonly=False)

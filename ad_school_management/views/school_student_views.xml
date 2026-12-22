@@ -101,9 +101,9 @@
                     </div>
                     <group>
                         <group string="Academic Information">
-                            <field name="academic_year_id"/>
-                            <field name="class_id"/>
-                            <field name="section_id" domain="[('class_id', '=', class_id)]"/>
+                            <field name="academic_year_id" readonly="student_status == 'enrolled'"/>
+                            <field name="class_id" readonly="student_status == 'enrolled'"/>
+                            <field name="section_id" domain="[('class_id', '=', class_id)]" readonly="student_status == 'enrolled'"/>
                             <field name="roll_number"/>
                             <field name="gpa" readonly="1"/>
                             <field name="company_id" groups="base.group_multi_company"/>

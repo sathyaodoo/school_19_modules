@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="rule_branch_school_oe_exam" model="ir.rule">
+            <field name="name">school.oe.exam: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_exam"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_assignment" model="ir.rule">
+            <field name="name">school.oe.assignment: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_assignment"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_question" model="ir.rule">
+            <field name="name">school.oe.question: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_question"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_chapter" model="ir.rule">
+            <field name="name">school.oe.chapter: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_chapter"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_topic" model="ir.rule">
+            <field name="name">school.oe.topic: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_topic"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_attempt" model="ir.rule">
+            <field name="name">school.oe.attempt: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_attempt"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_attempt_line" model="ir.rule">
+            <field name="name">school.oe.attempt.line: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_attempt_line"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_submission" model="ir.rule">
+            <field name="name">school.oe.submission: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_submission"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+        <record id="rule_branch_school_oe_mark_entry" model="ir.rule">
+            <field name="name">school.oe.mark.entry: own branch + shared main school</field>
+            <field name="model_id" ref="model_school_oe_mark_entry"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

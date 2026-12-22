@@ -36,8 +36,8 @@
                     </div>
                     <group>
                         <group string="Academic Years">
-                            <field name="academic_year_from_id" readonly="state == 'done'"/>
-                            <field name="academic_year_to_id" readonly="state == 'done'"/>
+                            <field name="academic_year_from_id" domain="[('state', '=', 'open')]" readonly="state == 'done'"/>
+                            <field name="academic_year_to_id" domain="[('state', '=', 'open')]" readonly="state == 'done'"/>
                         </group>
                         <group string="Classes">
                             <field name="class_from_id" readonly="state == 'done'"/>

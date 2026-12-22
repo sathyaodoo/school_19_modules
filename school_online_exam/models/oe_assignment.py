@@ -17,6 +17,7 @@ class SchoolOeAssignment(models.Model):
     _description = 'Descriptive Exam / Assignment / Project'
     _order = 'id desc'
     _rec_names_search = ['work_code', 'name']
+    company_id = fields.Many2one(related='class_id.company_id', store=True, index=True, string='Branch')
 
     work_code = fields.Char(
         string='Homework ID', readonly=True, copy=False, index=True,
@@ -274,6 +275,7 @@ class SchoolOeSubmission(models.Model):
     assignment_id = fields.Many2one('school.oe.assignment', required=True, ondelete='cascade', index=True)
     student_id = fields.Many2one('school.student', string='Student', required=True, ondelete='cascade', index=True)
     class_id = fields.Many2one(related='assignment_id.class_id', store=True, string='Class')
+    company_id = fields.Many2one(related='assignment_id.company_id', store=True, index=True, string='Branch')
     subject_id = fields.Many2one(related='assignment_id.subject_id', store=True, string='Subject')
     max_marks = fields.Float(related='assignment_id.max_marks', string='Max Marks')
     state = fields.Selection(

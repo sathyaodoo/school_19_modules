@@ -245,13 +245,8 @@ class SchoolBook(models.Model):
     @api.model
     def _portal_digital_domain(self, student):
         """Digital resources a student (or their parent) may open in the portal:
-        books of the whole school group of the student's class company (the
-        company itself, its parents and its child branches) or with no company."""
-        company = (student.class_id.company_id or self.env.user.company_id).sudo()
-        root_id = (company.parent_path or '').split('/')[0] or str(company.id)
-        group = self.env['res.company'].sudo().search(
-            ['|', ('id', '=', int(root_id)), ('parent_path', '=like', '%s/%%' % root_id)])
-        return [('is_digital', '=', True), '|', ('company_id', '=', False), ('company_id', 'in', group.ids)]
+        the library is shared by all branches."""
+        return [('is_digital', '=', True)]
 
     def _portal_open_url(self, student):
         """URL of the portal "Open" button, or False ("Not available yet"):
@@ -449,6 +444,15 @@ class SchoolLibraryMembership(models.Model):
         if self.member_type == 'student':
             return [('student_id', '=', self.student_id.id)]
         return [('employee_id', '=', self.employee_id.id)]
+
+    @api.constrains('start_date', 'end_date')
+    def _check_dates(self):
+        today = fields.Date.context_today(self)
+        for rec in self:
+            if rec.start_date and rec.start_date > today:
+                raise ValidationError(_("Issued Date cannot be in the future."))
+            if rec.start_date and rec.end_date and rec.end_date <= rec.start_date:
+                raise ValidationError(_("Expiry Date must be after the Issued Date."))
 
     @api.constrains('member_type', 'student_id', 'employee_id')
     def _check_member(self):

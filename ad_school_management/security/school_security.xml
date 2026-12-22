@@ -409,16 +409,6 @@
             <field name="model_id" ref="model_school_hostel_allocation"/>
             <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
         </record>
-        <record id="rule_branch_school_book" model="ir.rule">
-            <field name="name">school.book: own branch + shared main school</field>
-            <field name="model_id" ref="model_school_book"/>
-            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
-        </record>
-        <record id="rule_branch_school_book_issue" model="ir.rule">
-            <field name="name">school.book.issue: own branch + shared main school</field>
-            <field name="model_id" ref="model_school_book_issue"/>
-            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]</field>
-        </record>
        
         <record id="rule_branch_school_vehicle" model="ir.rule">
             <field name="name">school.vehicle: own branch + shared main school</field>

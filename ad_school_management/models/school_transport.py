@@ -106,6 +106,24 @@ class SchoolVehicle(models.Model):
             if rec.capacity <= 0:
                 raise ValidationError(_("Vehicle capacity must be greater than zero."))
 
+    @api.constrains('driver_id', 'caretaker_id')
+    def _check_unique_staff(self):
+        for rec in self:
+            if rec.driver_id and rec.caretaker_id and rec.driver_id == rec.caretaker_id:
+                raise ValidationError(_("Driver and Caretaker cannot be the same person."))
+            for partner, role in ((rec.driver_id, _("driver")), (rec.caretaker_id, _("caretaker"))):
+                if not partner:
+                    continue
+                other = self.search([
+                    ('id', '!=', rec.id),
+                    '|', ('driver_id', '=', partner.id), ('caretaker_id', '=', partner.id),
+                ], limit=1)
+                if other:
+                    raise ValidationError(_(
+                        "%(name)s is already assigned to vehicle %(vehicle)s. "
+                        "A driver or caretaker can be assigned to only one vehicle.",
+                        name=partner.name, vehicle=other.display_name))
+
     def write(self, vals):
         # Permanent driver / caretaker change on the vehicle form -> notify parents of the
         # routes whose CURRENT (effective) driver or caretaker actually changes.

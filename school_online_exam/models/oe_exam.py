@@ -14,6 +14,7 @@ class SchoolOeExam(models.Model):
     _description = 'Online Exam'
     _order = 'id desc'
     _rec_names_search = ['exam_code', 'name']
+    company_id = fields.Many2one(related='class_id.company_id', store=True, index=True, string='Branch')
 
     exam_code = fields.Char(
         string='Exam ID', readonly=True, copy=False, index=True,
@@ -176,13 +177,31 @@ class SchoolOeExam(models.Model):
                 rec.assignment_id = self.env['school.oe.assignment'].create(vals)
 
     _exam_code_uniq = models.Constraint(
-        'UNIQUE(exam_code)', 'This Exam ID is already used by another exam!')
+        'UNIQUE(exam_code, company_id)', 'This Exam ID is already used by another exam in this branch!')
+
+    @api.model
+    def _next_exam_code(self, company):
+        """Exam ID numbering is separate for every branch (EX00001 in each)."""
+        Seq = self.env['ir.sequence'].sudo()
+        seq = Seq.search([('code', '=', 'school.oe.exam'), ('company_id', '=', company.id)], limit=1)
+        if not seq:
+            codes = self.sudo().with_context(active_test=False).search(
+                [('company_id', '=', company.id), ('exam_code', '=like', 'EX%')]).mapped('exam_code')
+            nums = [int(c[2:]) for c in codes if c[2:].isdigit()]
+            seq = Seq.create({
+                'name': 'Online Exam ID - %s' % company.name,
+                'code': 'school.oe.exam', 'prefix': 'EX', 'padding': 5,
+                'number_next': max(nums, default=0) + 1, 'number_increment': 1,
+                'company_id': company.id,
+            })
+        return seq.next_by_id()
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get('exam_code'):
-                vals['exam_code'] = self.env['ir.sequence'].next_by_code('school.oe.exam')
+                company = self.env['school.class'].browse(vals.get('class_id')).company_id or self.env.company
+                vals['exam_code'] = self._next_exam_code(company)
         records = super().create(vals_list)
         records._sync_descriptive()
         return records

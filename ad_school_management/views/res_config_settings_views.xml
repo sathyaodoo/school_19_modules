@@ -12,7 +12,7 @@
                 <app data-string="School Management" string="School Management" name="ad_school_management">
                     <field name="library_currency_id" invisible="1"/>
                     <block title="Library" name="school_library_settings">
-                        <setting id="library_fine_per_day" company_dependent="1"
+                        <setting id="library_fine_per_day"
                                  string="Late Return Fine"
                                  help="Fine charged for each day a book is returned after its due date. New book issues use this rate; books already issued keep the rate they were issued with.">
                             <div class="content-group">
@@ -23,7 +23,7 @@
                             </div>
                         </setting>
                     
-                        <setting id="library_circulation" company_dependent="1" string="Circulation Rules"
+                        <setting id="library_circulation" string="Circulation Rules"
                                  help="Loan period, renewals and how many books a member may have at a time.">
                             <div class="content-group">
                                 <div class="row mt8">
@@ -40,7 +40,7 @@
                                 </div>
                             </div>
                         </setting>
-                        <setting id="library_reservations" company_dependent="1" string="Reservations &amp; Membership"
+                        <setting id="library_reservations" string="Reservations &amp; Membership"
                                  help="How long a returned copy is held for the student who reserved it, and whether a library card is needed to borrow.">
                             <div class="content-group">
                                 <div class="row mt8">

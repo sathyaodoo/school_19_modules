@@ -146,7 +146,7 @@
                     <group string="Academic Preferences">
                         <group>
                             <field name="company_id" groups="base.group_multi_company"/>
-                            <field name="academic_year_id"/>
+                            <field name="academic_year_id" domain="[('state', '=', 'open')]"/>
                             <field name="class_id"/>
                         </group>
                         <group>
