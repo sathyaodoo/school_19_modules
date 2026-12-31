@@ -117,6 +117,16 @@ class SchoolExamClass(models.Model):
             rec.date_start = min(dates) if dates else False
             rec.date_end = max(dates) if dates else False
 
+    @api.constrains('exam_subject_ids')
+    def _check_subject_dates(self):
+        for rec in self:
+            for line in rec.exam_subject_ids:
+                if not line.date:
+                    raise ValidationError(_(
+                        "Please enter Exam Date for '%s'.",
+                        line.subject_id.display_name or _("the paper"),
+                    ))
+
     def action_schedule(self):
         for rec in self:
             if rec.state != 'draft':

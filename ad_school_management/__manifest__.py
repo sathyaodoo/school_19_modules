@@ -118,6 +118,7 @@
         'web.assets_backend': [
             'ad_school_management/static/src/css/school_dashboard.css',
             'ad_school_management/static/src/js/school_dashboard.js',
+            'ad_school_management/static/src/js/school_exam_autosave.js',
             'ad_school_management/static/src/xml/school_dashboard.xml',
             'ad_school_management/static/src/js/teacher_growth_dashboard.js',
             'ad_school_management/static/src/xml/teacher_growth_dashboard.xml',
