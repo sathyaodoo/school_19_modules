@@ -136,7 +136,7 @@ export class SchoolDashboard extends Component {
     openAdmissions(state = null) {
         let domain = [];
         if (state) {
-            domain = [["state", "=", state]];
+            domain = Array.isArray(state) ? [["state", "in", state]] : [["state", "=", state]];
         }
         this.openView("school.admission", "list,form", domain, "Admissions");
     }
@@ -144,7 +144,7 @@ export class SchoolDashboard extends Component {
     openFees(state = null) {
         let domain = [];
         if (state) {
-            domain = [["state", "=", state]];
+            domain = Array.isArray(state) ? [["state", "in", state]] : [["state", "=", state]];
         }
         this.openView("school.student.fee", "list,form", domain, "Student Fees");
     }
@@ -152,7 +152,7 @@ export class SchoolDashboard extends Component {
     openLibrary(state = null) {
         let domain = [];
         if (state) {
-            domain = [["state", "=", state]];
+            domain = Array.isArray(state) ? [["state", "in", state]] : [["state", "=", state]];
         }
         this.openView("school.book.issue", "list,form", domain, "Book Issues");
     }

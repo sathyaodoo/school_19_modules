@@ -44,7 +44,7 @@ class SchoolDashboard(models.TransientModel):
     def get_dashboard_stats(self):
         today = fields.Date.context_today(self)
         
-        total_students = self._safe_count('school.student', [])
+        total_students = self._safe_count('school.student', [('student_status', '!=', 'alumni')])
         enrolled_students = self._safe_count('school.student', [('student_status', '=', 'enrolled')])
         draft_students = self._safe_count('school.student', [('student_status', '=', 'draft')])
         promoted_students = self._safe_count('school.student', [('student_status', '=', 'promoted')])
@@ -55,6 +55,7 @@ class SchoolDashboard(models.TransientModel):
         total_admissions = self._safe_count('school.admission', [])
         pending_admissions = self._safe_count('school.admission', [('state', 'in', ('submitted', 'documents', 'verification', 'approval'))])
         approved_admissions = self._safe_count('school.admission', [('state', '=', 'admitted')])
+        draft_admissions = self._safe_count('school.admission', [('state', '=', 'enquiry')])
         
 
         has_library = 'school.book' in self.env
@@ -96,7 +97,7 @@ class SchoolDashboard(models.TransientModel):
             ('session', '=', 'morning'),
             ('status', '=', 'present'),
         ])
-        attendance_rate = round((present_today / total_marked_today) * 100, 1) if total_marked_today > 0 else 100.0
+        attendance_rate = round((present_today / total_marked_today) * 100, 1) if total_marked_today > 0 else 0.0
 
         return {
             'early_warning': self.env['school.early.warning'].get_dashboard_stats(),
@@ -118,6 +119,7 @@ class SchoolDashboard(models.TransientModel):
                 'total': total_admissions,
                 'pending': pending_admissions,
                 'approved': approved_admissions,
+                'draft': draft_admissions,
             },
             'library': {
                 'books': total_books,

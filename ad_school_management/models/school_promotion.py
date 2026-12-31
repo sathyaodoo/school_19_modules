@@ -193,6 +193,7 @@ class SchoolPromotion(models.Model):
                 vals = {
                     'class_id': rec.class_to_id.id,
                     'academic_year_id': rec.academic_year_to_id.id,
+                    'student_status': 'promoted',
                     'roll_number': False,
                 }
                 new_section = section_map.get(_section_key(student.section_id.name))
