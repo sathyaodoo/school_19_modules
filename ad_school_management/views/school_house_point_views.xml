@@ -58,7 +58,7 @@
                             <field name="points" readonly="source != 'manual'"/>
                         </group>
                         <group>
-                            <field name="date" readonly="source != 'manual'"/>
+                            <field name="date" readonly="source != 'manual'" options="{'max_date': 'today'}"/>
                             <field name="academic_year_id"/>
                             <field name="student_ids" widget="many2many_tags" options="{'no_create': True}"
                                    readonly="source != 'manual'"

@@ -148,6 +148,13 @@ class SchoolHousePoint(models.Model):
         if self.filtered(lambda rec: not rec.category_id):
             raise ValidationError(_("Choose a Category for the house points."))
 
+    @api.constrains('date')
+    def _check_date_not_future(self):
+        today = fields.Date.context_today(self)
+        for rec in self:
+            if rec.date and rec.date > today:
+                raise ValidationError(_("House points date cannot be in the future."))
+
     @api.onchange('student_ids')
     def _onchange_student_ids(self):
         houses = self.student_ids.house_id

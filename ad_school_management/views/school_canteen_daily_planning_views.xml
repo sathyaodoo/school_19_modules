@@ -77,7 +77,7 @@
         <field name="arch" type="xml">
             <list decoration-muted="booking_date &lt; current_date"
                   decoration-bf="booking_date == current_date">
-                <field name="booking_date"/>
+                <field name="booking_date" options="{'min_date': 'today'}"/>
                 <field name="booking_day"/>
                 <field name="meal_id"/>
                 <field name="meal_start_time" widget="float_time"/>
@@ -103,7 +103,7 @@
                             <field name="section_id"/>
                         </group>
                         <group string="Meal">
-                            <field name="booking_date"/>
+                            <field name="booking_date" options="{'min_date': 'today'}"/>
                             <field name="booking_day"/>
                             <field name="meal_id" options="{'no_create': True}"/>
                             <label for="meal_start_time" string="Meal Time"/>

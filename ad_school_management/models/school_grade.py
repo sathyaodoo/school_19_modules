@@ -20,8 +20,19 @@ class SchoolGrade(models.Model):
     def _check_marks(self):
         for record in self:
             if record.min_mark >= record.max_mark:
-                raise ValidationError(_("Minimum percentage must be less than maximum percentage!"))
+                raise ValidationError(_("Percentage range already exists. Please enter a different range."))
             if record.min_mark < 0 or record.max_mark > 100:
-                raise ValidationError(_("Percentages must be between 0 and 100."))
+                raise ValidationError(_("Percentage range already exists. Please enter a different range."))
             if record.grade_point < 0:
-                raise ValidationError(_("Grade Point cannot be negative."))
+                raise ValidationError(_("Percentage range already exists. Please enter a different range."))
+
+    @api.constrains('min_mark', 'max_mark')
+    def _check_overlapping_ranges(self):
+        for record in self:
+            overlapping = self.search([
+                ('id', '!=', record.id),
+                ('min_mark', '<=', record.max_mark),
+                ('max_mark', '>=', record.min_mark),
+            ], limit=1)
+            if overlapping:
+                raise ValidationError(_("Percentage range already exists. Please enter a different range."))

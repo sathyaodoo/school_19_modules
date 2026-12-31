@@ -1,4 +1,5 @@
 from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 from odoo.tools import format_amount
 
 
@@ -93,3 +94,9 @@ class ProductTemplate(models.Model):
             if (template.is_canteen_dish or template.is_canteen_item) and template.display_name:
                 price = format_amount(self.env, template.list_price, template.currency_id)
                 template.display_name = '%s – %s' % (template.display_name, price)
+
+    @api.constrains('list_price', 'is_canteen_dish')
+    def _check_canteen_dish_selling_price(self):
+        for template in self:
+            if template.is_canteen_dish and template.list_price < 0:
+                raise ValidationError(_("Selling Price for '%s' cannot be negative.", template.display_name))

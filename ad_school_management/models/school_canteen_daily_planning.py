@@ -1,4 +1,5 @@
 from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 
 
 class SchoolCanteenMealBooking(models.Model):
@@ -26,6 +27,13 @@ class SchoolCanteenMealBooking(models.Model):
         'unique(student_id, meal_id, booking_date)',
         'This student has already booked this meal for that day!',
     )
+
+    @api.constrains('booking_date')
+    def _check_booking_date_not_past(self):
+        today = fields.Date.context_today(self)
+        for booking in self:
+            if booking.booking_date and booking.booking_date < today:
+                raise ValidationError(_("Meal booking date cannot be in the past."))
 
     @api.depends('booking_date')
     def _compute_booking_day(self):
@@ -80,6 +88,12 @@ class SchoolCanteenDailyPlanning(models.Model):
     planning_line_ids = fields.One2many(
         'school.canteen.daily.planning.line', 'planning_id', string='Planning Lines',
     )
+
+    @api.constrains('event_participant_count')
+    def _check_event_participant_count_non_negative(self):
+        for rec in self:
+            if rec.event_participant_count < 0:
+                raise ValidationError(_("Event Participant Count cannot be negative."))
 
     @api.depends('planning_date')
     def _compute_counts(self):
@@ -175,3 +189,9 @@ class SchoolCanteenDailyPlanningLine(models.Model):
     )
     meal_id = fields.Many2one('school.canteen.meal', string='Meal', required=True)
     expected_qty = fields.Integer(string='Expected Qty')
+
+    @api.constrains('expected_qty')
+    def _check_expected_qty_non_negative(self):
+        for line in self:
+            if line.expected_qty < 0:
+                raise ValidationError(_("Expected Qty cannot be negative."))

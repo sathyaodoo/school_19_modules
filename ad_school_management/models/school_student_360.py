@@ -400,6 +400,30 @@ class SchoolClubMembership(models.Model):
         for rec in self:
             if rec.date_end and rec.date_end < rec.date_start:
                 raise ValidationError(_("'Left On' cannot be before 'Joined On'."))
+
+    @api.constrains('club_id', 'student_id', 'date_end')
+    def _check_duplicate_active_member(self):
+        today = fields.Date.context_today(self)
+        for rec in self:
+            if not rec.club_id or not rec.student_id:
+                continue
+            is_rec_active = not rec.date_end or rec.date_end >= today
+            if not is_rec_active:
+                continue
+            duplicate = self.search([
+                ('id', '!=', rec.id),
+                ('club_id', '=', rec.club_id.id),
+                ('student_id', '=', rec.student_id.id),
+                '|',
+                ('date_end', '=', False),
+                ('date_end', '>=', today),
+            ], limit=1)
+            if duplicate:
+                raise ValidationError(_(
+                    "Student '%s' is already an active member of '%s'.",
+                    rec.student_id.display_name,
+                    rec.club_id.display_name,
+                ))
 class SchoolCompetition(models.Model):
     _name = 'school.competition'
     _description = 'Competition Master'

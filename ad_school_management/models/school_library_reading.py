@@ -83,7 +83,10 @@ class SchoolBookRecommendation(models.Model):
     _description = 'Reading Recommendation'
     _order = 'date desc, id desc'
 
-    book_id = fields.Many2one('school.book', string='Book', required=True, index=True, ondelete='cascade')
+    book_id = fields.Many2one(
+        'school.book', string='Book', required=True, index=True, ondelete='cascade',
+        domain="['|', ('is_digital', '=', True), ('copy_ids.state', 'in', ('available', 'issued', 'reserved'))]",
+    )
     recommended_by = fields.Many2one('res.users', string='Recommended By', default=lambda self: self.env.user,
                                      readonly=True)
     date = fields.Date(default=fields.Date.context_today, required=True)
@@ -97,6 +100,31 @@ class SchoolBookRecommendation(models.Model):
         for rec in self:
             if not rec.class_ids and not rec.student_ids:
                 raise ValidationError(_("Choose at least one class or student for the recommendation."))
+
+    @api.constrains('book_id')
+    def _check_book_has_usable_copy(self):
+        for rec in self:
+            if rec.book_id and not rec.book_id.is_digital:
+                copies = rec.book_id.copy_ids
+                usable = copies.filtered(
+                    lambda c: c.state in ('available', 'issued', 'reserved')
+                )
+                if not usable:
+                    if not copies:
+                        raise ValidationError(_(
+                            "Book '%s' has no copies available.",
+                            rec.book_id.display_name,
+                        ))
+                    state_labels = dict(copies._fields['state'].selection)
+                    reasons = sorted({state_labels.get(c.state, c.state).lower() for c in copies if c.state})
+                    reason_text = reasons[0] if len(reasons) == 1 else (
+                        ", ".join(reasons[:-1]) + " or " + reasons[-1]
+                    )
+                    raise ValidationError(_(
+                        "Book '%s' has no usable copies available (all copies are %s).",
+                        rec.book_id.display_name,
+                        reason_text,
+                    ))
 
 
 class SchoolReadingChallenge(models.Model):

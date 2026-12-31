@@ -418,6 +418,12 @@ class SchoolLibraryMembership(models.Model):
                 vals['name'] = _next_sequence(self.env, 'school.library.membership') or '/'
         return super().create(vals_list)
 
+    @api.constrains('max_books')
+    def _check_max_books(self):
+        for rec in self:
+            if rec.max_books <= 0:
+                raise ValidationError(_("Max Books at a Time must be at least 1."))
+
     @api.depends('student_id.name', 'employee_id.name', 'member_type')
     def _compute_member_name(self):
         for rec in self:

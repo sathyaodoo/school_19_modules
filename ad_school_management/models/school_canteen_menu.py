@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from odoo.tools import format_amount
 from odoo import models, fields, api, _
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 
 class SchoolCanteenMenu(models.Model):
@@ -64,14 +64,31 @@ class SchoolCanteenMenu(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('school.canteen.menu') or _('New')
         return super().create(vals_list)
 
+    @api.constrains('state', 'week_start_date')
+    def _check_duplicate_published_menu(self):
+        for rec in self:
+            if rec.state != 'published' or not rec.week_start_date:
+                continue
+            duplicate = self.search([
+                ('id', '!=', rec.id),
+                ('state', '=', 'published'),
+                ('week_start_date', '=', rec.week_start_date),
+            ], limit=1)
+            if duplicate:
+                raise ValidationError(_(
+                    "Another menu (%s) is already published for %s.",
+                    duplicate.name,
+                    rec.week_start_date,
+                ))
+
     def action_publish(self):
         for rec in self:
             if rec.state != 'draft':
                 raise UserError(_("Only a Draft menu can be published."))
-            # pre-filled meal slots that were not used (no dishes, no remarks)
-            rec.menu_line_ids.filtered(lambda l: not l.food_item_ids and not l.remarks).unlink()
+            # Remove unused meal slots that have no dishes selected
+            rec.menu_line_ids.filtered(lambda l: not l.food_item_ids).unlink()
             if not rec.menu_line_ids:
-                raise UserError(_("Please add at least one menu line before publishing."))
+                raise UserError(_("Please add at least one dish before publishing the menu."))
             rec.write({
                 'state': 'published',
                 'published_date': fields.Datetime.now(),
